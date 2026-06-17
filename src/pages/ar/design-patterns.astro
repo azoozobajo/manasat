@@ -7,6 +7,7 @@ import PatternSectionIntro from '../../components/PatternSectionIntro.astro';
 import { content } from '../../data/content';
 
 const t = content.ar;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const pageHeader = {
   ...t.header,
@@ -19,7 +20,7 @@ const pageHeader = {
     { label: 'الحركة', href: '#motion' },
     { label: 'الفوتر', href: '#footers' },
   ],
-  langSwitchHref: '/en/',
+  langSwitchHref: `${base}en/`,
 };
 
 const headerPatterns = [
@@ -135,7 +136,7 @@ const footerPatterns = [
           </p>
           <div class="patterns-hero__actions">
             <a href="#heroes" class="primary-action">استعرض النماذج</a>
-            <a href="/ar/" class="secondary-action">العودة للرئيسية</a>
+            <a href={`${base}ar/`} class="secondary-action">العودة للرئيسية</a>
           </div>
         </div>
 

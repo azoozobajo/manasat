@@ -1,5 +1,7 @@
 export type Lang = 'ar' | 'en';
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 export const content = {
   ar: {
     dir: 'rtl' as const,
@@ -20,14 +22,14 @@ export const content = {
         { label: 'ماذا نصمم؟',    href: '#what-we-build' },
         { label: 'رحلة العميل',   href: '#client-journey' },
         { label: 'مختبر الظهور',  href: '#appearance-lab' },
-        { label: 'نماذج التصميم', href: '/design-patterns' },
+        { label: 'نماذج التصميم', href: `${base}design-patterns` },
         { label: 'كيف نبدأ؟',    href: '#how-it-starts' },
         { label: 'الأسئلة الشائعة', href: '#faq' },
         { label: 'تواصل معنا',    href: '#contact' },
       ],
       cta: 'ابدأ مشروعك',
       langSwitch: 'EN',
-      langSwitchHref: '/en/',
+      langSwitchHref: `${base}en/`,
     },
 
     hero: {
@@ -303,7 +305,7 @@ export const content = {
         'منصات تصمم مواقع تعريفية وتسويقية مخصصة، تساعد المشاريع على الظهور بوضوح والوصول إلى عملائها بطريقة أسهل.',
       copyright: `© ${new Date().getFullYear()} منصات. جميع الحقوق محفوظة.`,
       langSwitch: 'English',
-      langSwitchHref: '/en/',
+      langSwitchHref: `${base}en/`,
     },
   },
 
@@ -326,14 +328,14 @@ export const content = {
         { label: 'What We Build',  href: '#what-we-build' },
         { label: 'Client Journey', href: '#client-journey' },
         { label: 'Appearance Lab', href: '#appearance-lab' },
-        { label: 'Design Patterns', href: '/design-patterns' },
+        { label: 'Design Patterns', href: `${base}design-patterns` },
         { label: 'How It Starts',  href: '#how-it-starts' },
         { label: 'FAQ',            href: '#faq' },
         { label: 'Contact',        href: '#contact' },
       ],
       cta: 'Start Your Website',
       langSwitch: 'عربي',
-      langSwitchHref: '/ar/',
+      langSwitchHref: `${base}ar/`,
     },
 
     hero: {
@@ -609,7 +611,7 @@ export const content = {
         'Manasat designs custom business and marketing websites that help projects appear clearly and connect with clients more easily.',
       copyright: `© ${new Date().getFullYear()} Manasat. All rights reserved.`,
       langSwitch: 'عربي',
-      langSwitchHref: '/ar/',
+      langSwitchHref: `${base}ar/`,
     },
   },
 } as const;

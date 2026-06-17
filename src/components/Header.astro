@@ -6,6 +6,7 @@ interface Props {
   lang: 'ar' | 'en';
 }
 const { t, lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <header
@@ -15,9 +16,9 @@ const { t, lang } = Astro.props;
   <div class="container-main flex items-center justify-between gap-4 py-3">
 
     <!-- Logo -->
-    <a href={lang === 'ar' ? '/ar/' : '/en/'} class="shrink-0 flex items-center">
+    <a href={lang === 'ar' ? `${base}ar/` : `${base}en/`} class="shrink-0 flex items-center">
       <img
-        src="/assets/logo/manasat-logo.png"
+        src={`${base}assets/logo/manasat-logo.png`}
         alt={lang === 'ar' ? 'منصات' : 'Manasat'}
         width="120"
         height="40"
