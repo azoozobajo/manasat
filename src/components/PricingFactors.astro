@@ -1,0 +1,40 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['pricing'];
+  lang: 'ar' | 'en';
+}
+const { t } = Astro.props;
+---
+
+<section class="section-pad bg-[var(--color-surface)]">
+  <div class="container-main">
+    <div class="max-w-3xl mx-auto space-y-8">
+
+      <SectionTitle title={t.title} centered />
+
+      <p class="text-center text-[var(--color-muted)] text-sm leading-relaxed">
+        {t.text}
+      </p>
+
+      <!-- Factors grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {t.factors.map((factor) => (
+          <div class="flex items-center justify-center text-center p-4 rounded-xl bg-white border border-[var(--color-border)] text-sm font-medium text-[var(--color-text)]">
+            {factor}
+          </div>
+        ))}
+      </div>
+
+      <!-- Note -->
+      <div class="p-5 rounded-2xl border border-[var(--color-accent)]/20 bg-[var(--color-accent-light)]">
+        <p class="text-sm text-[var(--color-accent)] font-medium text-center leading-relaxed">
+          {t.note}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>

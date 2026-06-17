@@ -1,0 +1,228 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['appearanceLab'];
+  lang: 'ar' | 'en';
+}
+const { t, lang } = Astro.props;
+const isAr = lang === 'ar';
+---
+
+<section id="appearance-lab" class="section-pad bg-[var(--color-brand)]">
+  <div class="container-main space-y-10">
+
+    <!-- Label -->
+    <div class="flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
+      <span class="text-xs font-semibold text-white/40 uppercase tracking-widest">
+        {t.sectionName}
+      </span>
+    </div>
+
+    <SectionTitle title={t.title} light />
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Choice buttons -->
+      <div
+        class="space-y-2"
+        role="group"
+        aria-label={isAr ? 'اختر الشعور المطلوب' : 'Select a feeling'}
+      >
+        {t.choices.map((choice) => (
+          <button
+            type="button"
+            class="lab-choice w-full flex items-center gap-3 px-5 py-4 rounded-xl border border-white/[0.08] text-white/60 hover:border-[var(--color-accent)]/50 hover:text-white hover:bg-white/[0.04] transition-all duration-200 text-start"
+            data-id={choice.id}
+            data-mood={choice.mood}
+            data-layout={choice.layout}
+            data-interaction={choice.interaction}
+            data-cta={choice.cta}
+          >
+            <span
+              class="lab-dot shrink-0 w-2 h-2 rounded-full bg-white/15 transition-colors duration-200"
+              aria-hidden="true"
+            ></span>
+            <span class="text-sm font-medium">{choice.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Preview panel -->
+      <div
+        id="lab-preview"
+        class="rounded-2xl border border-white/[0.08] bg-white/[0.04] overflow-hidden flex flex-col"
+        aria-live="polite"
+        aria-label={isAr ? 'معاينة الاتجاه البصري' : 'Visual direction preview'}
+      >
+
+        <!-- Default state -->
+        <div id="lab-default" class="flex flex-col items-center justify-center h-full gap-3 text-center p-8 min-h-[280px]">
+          <div
+            class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/30">
+              <circle cx="9" cy="9" r="7"/>
+              <path d="M9 5v4l2.5 2.5"/>
+            </svg>
+          </div>
+          <p class="text-sm text-white/30 max-w-xs leading-relaxed">{t.previewDefault}</p>
+        </div>
+
+        <!-- Dynamic content -->
+        <div id="lab-content" class="hidden flex-col h-full">
+
+          <!-- Mini visual preview -->
+          <div class="p-4 border-b border-white/[0.06]">
+            <p class="text-[10px] text-white/30 font-semibold uppercase tracking-widest mb-3">
+              {isAr ? 'معاينة مصغرة' : 'Visual Preview'}
+            </p>
+            <div class="mini-site rounded-xl overflow-hidden border border-white/10 h-28">
+              <!-- Mini nav -->
+              <div class="mini-nav h-7 flex items-center px-3 gap-2">
+                <div class="w-10 h-2 rounded-full mini-logo"></div>
+                <div class="flex-1"></div>
+                <div class="w-12 h-5 rounded-md mini-btn flex-shrink-0"></div>
+              </div>
+              <!-- Mini hero -->
+              <div class="mini-hero flex-1 h-[calc(100%-28px)] px-3 py-2.5 space-y-1.5">
+                <div class="h-2 w-3/4 rounded-full mini-text"></div>
+                <div class="h-1.5 w-1/2 rounded-full mini-text opacity-50"></div>
+                <div class="mt-2 h-5 w-16 rounded-md mini-btn-sm"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text fields -->
+          <div class="p-4 space-y-3 flex-1">
+            <div class="space-y-1">
+              <span class="text-[10px] text-white/30 font-semibold uppercase tracking-widest">
+                {isAr ? 'الحضور البصري' : 'Visual Mood'}
+              </span>
+              <p id="lab-mood" class="text-white font-semibold text-base"></p>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+              <div class="p-3 rounded-lg bg-white/[0.04] border border-white/[0.06] space-y-0.5">
+                <span class="text-[10px] text-white/30">{isAr ? 'الشكل العام' : 'Layout'}</span>
+                <p id="lab-layout" class="text-xs text-white/70 leading-relaxed"></p>
+              </div>
+              <div class="p-3 rounded-lg bg-white/[0.04] border border-white/[0.06] space-y-0.5">
+                <span class="text-[10px] text-white/30">{isAr ? 'مستوى التفاعل' : 'Interaction'}</span>
+                <p id="lab-interaction" class="text-xs text-white/70 leading-relaxed"></p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 space-y-0.5">
+                <span class="text-[10px] text-[var(--color-accent)]/70">{isAr ? 'نموذج CTA مقترح' : 'Suggested CTA'}</span>
+                <p id="lab-cta" class="text-xs text-white font-medium leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <p class="text-xs text-white/30 text-center max-w-xl mx-auto leading-relaxed border-t border-white/[0.06] pt-6">
+      {t.note}
+    </p>
+
+  </div>
+</section>
+
+<style>
+  /* Mini preview visual states — CSS custom properties driven by data-choice */
+  #lab-preview {
+    --p-nav:  #1C1C28;
+    --p-hero: #0E0E14;
+    --p-text: rgba(255,255,255,0.8);
+    --p-btn:  #1B4AEF;
+  }
+  #lab-preview[data-choice="trust"] {
+    --p-nav:  #F7F8FB;
+    --p-hero: #EEF2FF;
+    --p-text: #0E0E14;
+    --p-btn:  #1B4AEF;
+  }
+  #lab-preview[data-choice="clarity"] {
+    --p-nav:  #ffffff;
+    --p-hero: #F7F8FB;
+    --p-text: #0E0E14;
+    --p-btn:  #1B4AEF;
+  }
+  #lab-preview[data-choice="premium"] {
+    --p-nav:  #0E0E14;
+    --p-hero: #1A1710;
+    --p-text: rgba(245,240,230,0.9);
+    --p-btn:  #C9A84C;
+  }
+  #lab-preview[data-choice="engage"] {
+    --p-nav:  #5B21B6;
+    --p-hero: #6D28D9;
+    --p-text: rgba(255,255,255,0.95);
+    --p-btn:  #ffffff;
+  }
+  #lab-preview[data-choice="visual"] {
+    --p-nav:  #000000;
+    --p-hero: #111111;
+    --p-text: rgba(255,255,255,0.9);
+    --p-btn:  rgba(255,255,255,0.9);
+  }
+  #lab-preview[data-choice="whatsapp"] {
+    --p-nav:  #ffffff;
+    --p-hero: #F0FFF4;
+    --p-text: #0E0E14;
+    --p-btn:  #25D366;
+  }
+
+  .mini-nav  { background-color: var(--p-nav);  transition: background-color 0.3s ease; }
+  .mini-hero { background-color: var(--p-hero); transition: background-color 0.3s ease; }
+  .mini-logo { background-color: var(--p-btn);  opacity: 0.7; transition: background-color 0.3s ease; }
+  .mini-text { background-color: var(--p-text); transition: background-color 0.3s ease; }
+  .mini-btn  { background-color: var(--p-btn);  transition: background-color 0.3s ease; }
+  .mini-btn-sm { background-color: var(--p-btn); opacity: 0.85; transition: background-color 0.3s ease; }
+</style>
+
+<script>
+  const choices    = document.querySelectorAll<HTMLButtonElement>('.lab-choice');
+  const defaultEl  = document.getElementById('lab-default');
+  const contentEl  = document.getElementById('lab-content');
+  const previewEl  = document.getElementById('lab-preview');
+  const moodEl     = document.getElementById('lab-mood');
+  const layoutEl   = document.getElementById('lab-layout');
+  const interactEl = document.getElementById('lab-interaction');
+  const ctaEl      = document.getElementById('lab-cta');
+
+  choices.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      // Reset all choices
+      choices.forEach((b) => {
+        b.classList.remove('border-[var(--color-accent)]/50', 'bg-white/[0.04]', 'text-white');
+        b.querySelector('.lab-dot')?.classList.remove('bg-[var(--color-accent)]');
+        b.querySelector('.lab-dot')?.classList.add('bg-white/15');
+      });
+
+      // Activate selected
+      btn.classList.add('border-[var(--color-accent)]/50', 'bg-white/[0.04]', 'text-white');
+      const dot = btn.querySelector('.lab-dot');
+      dot?.classList.remove('bg-white/15');
+      dot?.classList.add('bg-[var(--color-accent)]');
+
+      // Update data-choice for CSS mini-preview
+      if (previewEl) previewEl.dataset.choice = btn.dataset.id ?? '';
+
+      // Update text fields
+      if (moodEl)      moodEl.textContent      = btn.dataset.mood        ?? '';
+      if (layoutEl)    layoutEl.textContent     = btn.dataset.layout      ?? '';
+      if (interactEl)  interactEl.textContent   = btn.dataset.interaction ?? '';
+      if (ctaEl)       ctaEl.textContent        = btn.dataset.cta         ?? '';
+
+      // Show content, hide default
+      defaultEl?.classList.add('hidden');
+      contentEl?.classList.remove('hidden');
+      contentEl?.classList.add('flex');
+    });
+  });
+</script>

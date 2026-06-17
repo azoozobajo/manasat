@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  lang: 'ar' | 'en';
+  dir: 'rtl' | 'ltr';
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  canonical?: string;
+}
+
+const { lang, dir, title, description, ogTitle, ogDescription, canonical } = Astro.props;
+const currentUrl = canonical ?? Astro.url.href;
+const altLang  = lang === 'ar' ? 'en' : 'ar';
+const altHref  = lang === 'ar' ? '/en/' : '/ar/';
+const ogImg    = '/assets/og-image.png';
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={currentUrl} />
+
+    <!-- hreflang -->
+    <link rel="alternate" hreflang={lang}    href={currentUrl} />
+    <link rel="alternate" hreflang={altLang} href={new URL(altHref, Astro.url).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/ar/', Astro.url).href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content={currentUrl} />
+    <meta property="og:title"       content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
+    <meta property="og:image"       content={new URL(ogImg, Astro.url).href} />
+    <meta property="og:locale"      content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content={ogTitle ?? title} />
+    <meta name="twitter:description" content={ogDescription ?? description} />
+    <meta name="twitter:image"       content={new URL(ogImg, Astro.url).href} />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Fonts: IBM Plex Arabic + IBM Plex Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

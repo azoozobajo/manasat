@@ -1,0 +1,53 @@
+---
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['finalCta'];
+  lang: 'ar' | 'en';
+}
+const { t, lang } = Astro.props;
+const isAr = lang === 'ar';
+
+// Replace with real WhatsApp number before launch
+const waNumber = '966500000000';
+const waMsg    = encodeURIComponent(isAr ? 'مرحبًا، أريد الاستفسار عن تصميم موقع' : 'Hello, I would like to inquire about a website design');
+const waHref   = `https://wa.me/${waNumber}?text=${waMsg}`;
+---
+
+<section id="contact" class="section-pad bg-[var(--color-accent)]">
+  <div class="container-main">
+    <div class="max-w-2xl mx-auto text-center space-y-6">
+
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white leading-tight">
+        {t.title}
+      </h2>
+      <p class="text-white/75 text-base sm:text-lg leading-relaxed">
+        {t.text}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <!-- Primary CTA -->
+        <a
+          href={`mailto:hello@manasat.studio?subject=${encodeURIComponent(isAr ? 'طلب تصميم موقع' : 'Website Design Request')}`}
+          class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-[var(--color-accent)] bg-white hover:bg-white/90 rounded-xl transition-colors duration-200"
+        >
+          {t.btn1}
+        </a>
+
+        <!-- WhatsApp CTA -->
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 justify-center px-6 py-3 text-sm font-semibold text-white border border-white/30 hover:bg-white/10 rounded-xl transition-colors duration-200"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8a7.95 7.95 0 001.07 3.97L0 16l4.13-1.07A7.96 7.96 0 008 16c4.42 0 8-3.58 8-8s-3.58-8-8-8zm0 14.5a6.46 6.46 0 01-3.3-.9l-.24-.14-2.45.64.66-2.39-.16-.25A6.48 6.48 0 0111.9 3.6a6.48 6.48 0 01-3.9 10.9zm3.56-4.86c-.2-.1-1.16-.57-1.34-.64-.18-.06-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.15-.43.05a5.37 5.37 0 01-1.57-.97 5.9 5.9 0 01-1.09-1.35c-.11-.2 0-.3.09-.4l.3-.35c.1-.13.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.34h-.38a.73.73 0 00-.53.25c-.18.2-.69.67-.69 1.64s.71 1.9.81 2.03c.1.13 1.4 2.13 3.38 2.99.47.2.84.33 1.13.42.47.15.9.13 1.24.08.38-.06 1.16-.47 1.32-.93.16-.46.16-.85.11-.93-.05-.1-.18-.15-.38-.25z"/>
+          </svg>
+          {t.btn2}
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

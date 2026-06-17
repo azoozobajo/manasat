@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import ProblemSection from '../../components/ProblemSection.astro';
+import WhatWeBuild from '../../components/WhatWeBuild.astro';
+import ClientJourney from '../../components/ClientJourney.astro';
+import IdeaToInterface from '../../components/IdeaToInterface.astro';
+import AppearanceLab from '../../components/AppearanceLab.astro';
+import WhatWeNeed from '../../components/WhatWeNeed.astro';
+import PricingFactors from '../../components/PricingFactors.astro';
+import FAQ from '../../components/FAQ.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { content } from '../../data/content';
+
+const t = content.en;
+---
+
+<BaseLayout
+  lang={t.lang}
+  dir={t.dir}
+  title={t.meta.title}
+  description={t.meta.description}
+  ogTitle={t.meta.ogTitle}
+  ogDescription={t.meta.ogDescription}
+>
+  <Header t={t.header} lang={t.lang} />
+
+  <main id="main-content">
+    <Hero            t={t.hero}              lang={t.lang} />
+    <IdeaToInterface t={t.ideaToInterface}  lang={t.lang} />
+    <ProblemSection  t={t.problem}          lang={t.lang} />
+    <WhatWeBuild   t={t.whatWeBuild}   lang={t.lang} />
+    <ClientJourney t={t.clientJourney} lang={t.lang} />
+    <AppearanceLab t={t.appearanceLab} lang={t.lang} />
+    <WhatWeNeed    t={t.whatWeNeed}    lang={t.lang} />
+    <PricingFactors t={t.pricing}      lang={t.lang} />
+    <FAQ           t={t.faq}           lang={t.lang} />
+    <FinalCTA      t={t.finalCta}      lang={t.lang} />
+  </main>
+
+  <Footer t={t.footer} nav={t.header.nav} lang={t.lang} />
+</BaseLayout>

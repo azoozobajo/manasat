@@ -1,0 +1,16 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  text: string;
+  light?: boolean;
+}
+
+const { kicker, title, text, light = false } = Astro.props;
+---
+
+<div class:list={['section-intro', light && 'section-intro--light']}>
+  <span class="section-intro__kicker">{kicker}</span>
+  <h2>{title}</h2>
+  <p>{text}</p>
+</div>

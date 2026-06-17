@@ -1,0 +1,116 @@
+---
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['header'];
+  lang: 'ar' | 'en';
+}
+const { t, lang } = Astro.props;
+---
+
+<header
+  id="top"
+  class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-[var(--color-border)]"
+>
+  <div class="container-main flex items-center justify-between gap-4 py-3">
+
+    <!-- Logo -->
+    <a href={lang === 'ar' ? '/ar/' : '/en/'} class="shrink-0 flex items-center">
+      <img
+        src="/assets/logo/manasat-logo.png"
+        alt={lang === 'ar' ? 'منصات' : 'Manasat'}
+        width="120"
+        height="40"
+        class="h-9 w-auto object-contain"
+        loading="eager"
+      />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main navigation'}>
+      {t.nav.map((item) => (
+        <a
+          href={item.href}
+          class="px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors duration-200 rounded-md hover:bg-[var(--color-surface)]"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right actions -->
+    <div class="flex items-center gap-3 shrink-0">
+      <!-- Language switcher -->
+      <a
+        href={t.langSwitchHref}
+        class="hidden sm:inline-flex items-center text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors"
+        aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل للعربية'}
+      >
+        {t.langSwitch}
+      </a>
+
+      <!-- CTA button -->
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-lg transition-colors duration-200"
+      >
+        {t.cta}
+      </a>
+
+      <!-- Mobile menu button -->
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={lang === 'ar' ? 'فتح القائمة' : 'Open menu'}
+        class="lg:hidden p-2 rounded-md text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface)]"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 5h14a1 1 0 000-2H3a1 1 0 000 2zm14 4H3a1 1 0 000 2h14a1 1 0 000-2zm0 6H3a1 1 0 000 2h14a1 1 0 000-2z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden border-t border-[var(--color-border)] bg-white"
+  >
+    <nav class="container-main py-3 flex flex-col gap-1" aria-label={lang === 'ar' ? 'القائمة المحمولة' : 'Mobile navigation'}>
+      {t.nav.map((item) => (
+        <a
+          href={item.href}
+          class="px-3 py-2.5 text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-surface)] rounded-md transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+      <div class="mt-2 pt-2 border-t border-[var(--color-border)]">
+        <a
+          href={t.langSwitchHref}
+          class="block px-3 py-2.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors"
+        >
+          {t.langSwitch}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  // Close on nav link click
+  menu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

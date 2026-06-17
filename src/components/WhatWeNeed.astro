@@ -1,0 +1,38 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['whatWeNeed'];
+  lang: 'ar' | 'en';
+}
+const { t } = Astro.props;
+---
+
+<section id="how-it-starts" class="section-pad bg-white">
+  <div class="container-main">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+      <SectionTitle title={t.title} />
+
+      <div class="space-y-6">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="list">
+          {t.items.map((item) => (
+            <li class="flex items-center gap-2.5 py-2.5 px-4 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)]">
+              <span class="shrink-0 w-5 h-5 rounded-full bg-[var(--color-accent-light)] flex items-center justify-center" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M2 5.5l2.5 2.5L8 3" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="text-sm text-[var(--color-text)]">{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="p-5 rounded-2xl bg-[var(--color-accent)] text-white">
+          <p class="text-sm font-semibold leading-relaxed">{t.cta}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

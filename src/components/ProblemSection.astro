@@ -1,0 +1,43 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['problem'];
+  lang: 'ar' | 'en';
+}
+const { t, lang } = Astro.props;
+---
+
+<section class="section-pad bg-[var(--color-surface)]">
+  <div class="container-main">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Points list -->
+      <div class="space-y-3 order-2 lg:order-1">
+        {t.points.map((point) => (
+          <div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-[var(--color-border)]">
+            <span class="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-red-50 border border-red-200 flex items-center justify-center" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5h6M5 2l3 3-3 3" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="text-sm text-[var(--color-text)]">{point}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Title + approach -->
+      <div class="space-y-6 order-1 lg:order-2">
+        <SectionTitle title={t.title} />
+
+        <div class="p-5 rounded-2xl bg-[var(--color-accent-light)] border border-[var(--color-accent)]/20">
+          <p class="text-base font-semibold text-[var(--color-accent)] leading-relaxed">
+            {t.approach}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

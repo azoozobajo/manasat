@@ -1,0 +1,1305 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PatternCard from '../../components/PatternCard.astro';
+import PatternSectionIntro from '../../components/PatternSectionIntro.astro';
+import { content } from '../../data/content';
+
+const t = content.ar;
+
+const pageHeader = {
+  ...t.header,
+  nav: [
+    { label: 'الهيدر', href: '#headers' },
+    { label: 'الهيرو', href: '#heroes' },
+    { label: 'CTA', href: '#ctas' },
+    { label: 'الأقسام', href: '#sections' },
+    { label: 'الستايلات', href: '#visual-styles' },
+    { label: 'الحركة', href: '#motion' },
+    { label: 'الفوتر', href: '#footers' },
+  ],
+  langSwitchHref: '/en/',
+};
+
+const headerPatterns = [
+  { name: 'Static Header', desc: 'يبقى أعلى الصفحة فقط ويختفي مع النزول.', type: 'static' },
+  { name: 'Sticky Header', desc: 'يثبت أثناء التمرير، مناسب للمواقع الخدمية.', type: 'sticky' },
+  { name: 'Transparent Header', desc: 'شفاف فوق أول مشهد ويعطي مساحة للهيرو.', type: 'transparent' },
+  { name: 'Glass Header', desc: 'شفافية مع Blur، مناسب لهوية تقنية هادئة.', type: 'glass' },
+  { name: 'Mega Menu', desc: 'قائمة كبيرة للخدمات الكثيرة والمتفرعة.', type: 'mega' },
+  { name: 'Mobile Drawer', desc: 'درج جانبي للجوال عند كثرة الروابط.', type: 'drawer' },
+  { name: 'Language Switcher', desc: 'زر تبديل اللغة عربي/إنجليزي.', type: 'language' },
+  { name: 'CTA Header Button', desc: 'زر فعل واضح مثل ابدأ مشروعك.', type: 'cta' },
+];
+
+const heroPatterns = [
+  { name: 'Split Hero', desc: 'نص في جهة ومعاينة أو صورة في جهة.', type: 'split' },
+  { name: 'Full-screen Hero', desc: 'مشهد أول يغطي الشاشة ويعطي حضور قوي.', type: 'fullscreen' },
+  { name: 'Video Background Hero', desc: 'خلفية فيديو قصيرة مع طبقة قراءة.', type: 'video' },
+  { name: '3D Hero', desc: 'عنصر ثلاثي الأبعاد خفيف يشرح الفكرة.', type: 'three' },
+  { name: 'Interactive Hero', desc: 'يتغير مع الاختيارات أو حركة المؤشر.', type: 'interactive' },
+  { name: 'Browser Mockup Hero', desc: 'نافذة متصفح وهمية تعرض واجهة المنتج.', type: 'browser' },
+  { name: 'Product Preview Hero', desc: 'لقطة واضحة للمنتج أو الموقع النهائي.', type: 'product' },
+  { name: 'Editorial Hero', desc: 'عنوان ضخم وإخراج يشبه المجلات.', type: 'editorial' },
+  { name: 'Minimal Hero', desc: 'رسالة مباشرة وزر واحد أو زرين.', type: 'minimal' },
+  { name: 'Dark Cinematic Hero', desc: 'خلفية داكنة، إضاءة قوية، ودراما محسوبة.', type: 'cinematic' },
+];
+
+const ctas = [
+  'ابدأ مشروعك',
+  'احصل على تصور مبدئي',
+  'تواصل عبر واتساب',
+  'اطلب عرضا',
+  'احجز مكالمة',
+  'استكشف الإمكانيات',
+];
+
+const sectionPatterns = [
+  { name: 'Problem Section', desc: 'يعرض المشكلة قبل الحل حتى يشعر العميل أن الموقع يفهمه.', type: 'problem' },
+  { name: 'Solution Section', desc: 'يوضح كيف ستعالج الخدمة المشكلة.', type: 'solution' },
+  { name: 'Services Section', desc: 'بطاقات واضحة للخدمات أو الباقات.', type: 'services' },
+  { name: 'Use Cases Section', desc: 'أمثلة حسب نوع العميل أو المجال.', type: 'usecases' },
+  { name: 'Process Section', desc: 'خطوات العمل من الفكرة إلى الإطلاق.', type: 'process' },
+  { name: 'Portfolio Section', desc: 'معرض أعمال أو نماذج سابقة.', type: 'portfolio' },
+  { name: 'Capabilities Section', desc: 'قدرات تقنية أو تصميمية بشكل مركز.', type: 'capabilities' },
+  { name: 'Comparison Section', desc: 'مقارنة بين خيارين أو قبل/بعد.', type: 'comparison' },
+  { name: 'FAQ Section', desc: 'أسئلة قابلة للفتح والإغلاق.', type: 'faq' },
+  { name: 'Final CTA', desc: 'آخر دفعة للتواصل في نهاية الصفحة.', type: 'final' },
+  { name: 'Footer', desc: 'الخاتمة التي تجمع الروابط ومعلومات التواصل.', type: 'footer' },
+];
+
+const visualStyles = [
+  { name: 'Minimal Design', use: 'مكاتب وخدمات احترافية', type: 'minimal' },
+  { name: 'Corporate Design', use: 'شركات ومؤسسات', type: 'corporate' },
+  { name: 'Luxury Design', use: 'مطاعم راقية وعيادات', type: 'luxury' },
+  { name: 'Dark UI', use: 'منتجات تقنية ومنصات', type: 'dark' },
+  { name: 'Glassmorphism', use: 'واجهات حديثة بحذر', type: 'glass' },
+  { name: 'Neumorphism', use: 'أدوات بسيطة وليس صفحات طويلة', type: 'neumorphism' },
+  { name: 'Brutalism', use: 'علامات جريئة ومختلفة', type: 'brutalism' },
+  { name: 'Editorial Design', use: 'مجلات ومحتوى طويل', type: 'editorial' },
+  { name: 'SaaS Style', use: 'خدمات رقمية ولوحات تحكم', type: 'saas' },
+  { name: '3D Visual Design', use: 'منتجات تحتاج حضور بصري خفيف', type: 'three' },
+  { name: 'Abstract Visuals', use: 'هيرو تعريفي وتقني', type: 'abstract' },
+  { name: 'Gradient Mesh', use: 'خلفيات ناعمة', type: 'mesh' },
+  { name: 'Cyber Glow', use: 'هوية رقمية تقنية', type: 'cyber' },
+  { name: 'Browser UI Style', use: 'مواقع وخدمات برمجية', type: 'browser' },
+  { name: 'Dark Digital Browser Lab', use: 'الاتجاه المقترح لمنصات', type: 'manasat' },
+];
+
+const motionPatterns = [
+  { name: 'Hover Effect', desc: 'يتغير العنصر عند مرور الماوس.', type: 'hover' },
+  { name: 'Microinteraction', desc: 'استجابة صغيرة عند الضغط أو الاختيار.', type: 'micro' },
+  { name: 'Scroll Reveal', desc: 'ظهور العناصر تدريجيا أثناء النزول.', type: 'reveal' },
+  { name: 'Parallax', desc: 'الخلفية تتحرك بسرعة مختلفة عن المحتوى.', type: 'parallax' },
+  { name: 'Sticky Sections', desc: 'قسم يثبت أثناء شرح قصة أو مراحل.', type: 'sticky' },
+  { name: 'Horizontal Scroll', desc: 'تمرير أفقي داخل قسم محدد.', type: 'horizontal' },
+  { name: 'Accordion', desc: 'فتح وإغلاق الأسئلة أو التفاصيل.', type: 'accordion' },
+  { name: 'Tabs', desc: 'التنقل بين محتويات مرتبطة.', type: 'tabs' },
+  { name: 'Carousel / Slider', desc: 'شرائح متحركة، تستخدم باعتدال.', type: 'carousel' },
+  { name: 'Page Transition', desc: 'انتقال بين الصفحات.', type: 'page' },
+  { name: 'View Transitions', desc: 'انتقالات Astro المرئية بين الصفحات.', type: 'view' },
+  { name: 'Lottie Animation', desc: 'رسوم JSON خفيفة.', type: 'lottie' },
+  { name: 'Rive Animation', desc: 'أنميشن تفاعلي احترافي.', type: 'rive' },
+  { name: 'Spline 3D', desc: 'مشهد ثلاثي الأبعاد تفاعلي.', type: 'spline' },
+  { name: 'WebGL / Three.js', desc: '3D متقدم ويحتاج ضبط أداء.', type: 'webgl' },
+  { name: 'Video Background', desc: 'خلفية فيديو مع بدائل وتحسين حجم.', type: 'video' },
+];
+
+const footerPatterns = [
+  { name: 'Simple Footer', desc: 'روابط قليلة وحقوق، مناسب للمواقع الصغيرة.', type: 'simple' },
+  { name: 'Multi-column Footer', desc: 'أعمدة للشركات والخدمات المتعددة.', type: 'multi' },
+  { name: 'CTA Footer', desc: 'خاتمة تسويقية تدفع للتواصل.', type: 'cta' },
+  { name: 'Newsletter Footer', desc: 'اشتراك بريد لمواقع المحتوى.', type: 'newsletter' },
+  { name: 'Contact-rich Footer', desc: 'واتساب وبريد وساعات عمل وبيانات كثيرة.', type: 'contact' },
+];
+---
+
+<BaseLayout
+  lang="ar"
+  dir="rtl"
+  title="مرجع نماذج تصميم المواقع | منصات"
+  description="صفحة مرجعية لنماذج الهيدر والهيرو والأقسام والستايلات والتفاعلات البرمجية في مواقع منصات."
+>
+  <Header t={pageHeader} lang="ar" />
+
+  <main id="main-content" class="patterns-page">
+    <section class="patterns-hero" id="top">
+      <div class="container-main patterns-hero__grid">
+        <div class="patterns-hero__copy">
+          <span class="eyebrow">Design Pattern Library</span>
+          <h1>مرجع عملي لطرق عرض المواقع من الهيدر إلى الفوتر</h1>
+          <p>
+            هذه الصفحة تجمع الأسماء التي ظهرت في المحادثة كنماذج عملية مصغرة.
+            استخدمها مع العميل لاختيار الاتجاه، واستخدمها أنت كذاكرة كود عند بناء موقع جديد.
+          </p>
+          <div class="patterns-hero__actions">
+            <a href="#heroes" class="primary-action">استعرض النماذج</a>
+            <a href="/ar/" class="secondary-action">العودة للرئيسية</a>
+          </div>
+        </div>
+
+        <div class="lab-browser" aria-label="معاينة اتجاه منصات المقترح">
+          <div class="browser-top">
+            <span></span><span></span><span></span>
+            <div>manasat.studio/patterns</div>
+          </div>
+          <div class="browser-body">
+            <div class="mini-nav"></div>
+            <div class="mini-hero">
+              <div>
+                <b>Dark Digital Browser Lab</b>
+                <p>نوافذ متصفح، كروت UI، Glow خفيف، وحركة CSS بسيطة.</p>
+              </div>
+              <div class="mini-device">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="mini-grid">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="headers" class="pattern-band">
+      <div class="container-main">
+        <PatternSectionIntro kicker="01" title="Header Patterns" text="نماذج رأس الموقع: مكان التنقل، اللغة، وأول زر واضح للعميل." />
+        <div class="pattern-grid">
+          {headerPatterns.map((item) => (
+            <PatternCard item={item} category="header" />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="heroes" class="pattern-band pattern-band--dark">
+      <div class="container-main">
+        <PatternSectionIntro kicker="02" title="Hero Section Patterns" text="أول مشهد يراه الزائر. هنا تظهر الفروقات بين النص، المنتج، الفيديو، التفاعل، أو الإخراج السينمائي." light />
+        <div class="pattern-grid pattern-grid--wide">
+          {heroPatterns.map((item) => (
+            <PatternCard item={item} category="hero" dark />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="ctas" class="pattern-band">
+      <div class="container-main">
+        <PatternSectionIntro kicker="03" title="CTA Library" text="أزرار الفعل لا تكون عامة. كل زر يجب أن يقول للزائر ما الذي سيحدث بعد الضغط." />
+        <div class="cta-shelf">
+          {ctas.map((label, index) => (
+            <button class:list={['cta-sample', `cta-sample--${index + 1}`]} type="button">{label}</button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="sections" class="pattern-band pattern-band--soft">
+      <div class="container-main">
+        <PatternSectionIntro kicker="04" title="Website Sections" text="أقسام الصفحة التي تبني القصة: مشكلة، حل، خدمات، حالات استخدام، رحلة عمل، ثم تواصل." />
+        <div class="pattern-grid">
+          {sectionPatterns.map((item) => (
+            <PatternCard item={item} category="section" />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="visual-styles" class="pattern-band">
+      <div class="container-main">
+        <PatternSectionIntro kicker="05" title="Visual Style Library" text="اتجاهات بصرية مختلفة تساعدك تقول للعميل: هذا رسمي، هذا فاخر، هذا تقني، وهذا جريء." />
+        <div class="style-grid">
+
+          <!-- Minimal Design -->
+          <article class="style-card style-card--minimal">
+            <div class="style-preview" aria-hidden="true" style="background:#ffffff;padding:12px;display:grid;gap:6px">
+              <div style="display:flex;align-items:center;gap:4px;border-bottom:1px solid #f3f4f6;padding-bottom:8px">
+                <span style="width:22px;height:5px;border-radius:3px;background:#0e0e14"></span>
+                <span style="flex:1"></span>
+                <span style="width:14px;height:3px;border-radius:2px;background:#e5e7eb"></span>
+                <span style="width:14px;height:3px;border-radius:2px;background:#e5e7eb"></span>
+                <span style="width:28px;height:14px;border-radius:3px;background:#0e0e14"></span>
+              </div>
+              <span style="height:8px;width:75%;border-radius:3px;background:#0e0e14"></span>
+              <span style="height:6px;width:55%;border-radius:3px;background:#d1d5db"></span>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:4px">
+                <span style="height:24px;border-radius:4px;background:#f9fafb;border:1px solid #e5e7eb"></span>
+                <span style="height:24px;border-radius:4px;background:#f9fafb;border:1px solid #e5e7eb"></span>
+                <span style="height:24px;border-radius:4px;background:#f9fafb;border:1px solid #e5e7eb"></span>
+              </div>
+            </div>
+            <h3>Minimal Design</h3><p>مكاتب وخدمات احترافية</p>
+          </article>
+
+          <!-- Corporate Design -->
+          <article class="style-card style-card--corporate">
+            <div class="style-preview" aria-hidden="true" style="background:#1e40af;padding:0;overflow:hidden">
+              <div style="background:#1e3a8a;padding:8px 10px;display:flex;align-items:center;gap:4px">
+                <span style="width:22px;height:5px;border-radius:3px;background:white"></span>
+                <span style="flex:1"></span>
+                <span style="width:28px;height:14px;border-radius:3px;background:#fbbf24"></span>
+              </div>
+              <div style="background:white;padding:10px;display:grid;gap:5px">
+                <span style="height:7px;width:80%;border-radius:3px;background:#1e3a8a"></span>
+                <span style="height:5px;width:60%;border-radius:3px;background:#93c5fd"></span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
+                  <span style="height:18px;border-radius:4px;background:#eff6ff;border:1px solid #bfdbfe"></span>
+                  <span style="height:18px;border-radius:4px;background:#eff6ff;border:1px solid #bfdbfe"></span>
+                </div>
+              </div>
+            </div>
+            <h3>Corporate Design</h3><p>شركات ومؤسسات</p>
+          </article>
+
+          <!-- Luxury Design -->
+          <article class="style-card style-card--luxury">
+            <div class="style-preview" aria-hidden="true" style="background:#0c0a06;padding:0;overflow:hidden">
+              <div style="background:#0c0a06;padding:8px 10px;display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(201,168,76,0.2)">
+                <span style="width:22px;height:5px;border-radius:3px;background:#c9a84c"></span>
+                <span style="flex:1"></span>
+                <span style="width:14px;height:3px;border-radius:2px;background:rgba(201,168,76,0.4)"></span>
+                <span style="width:14px;height:3px;border-radius:2px;background:rgba(201,168,76,0.4)"></span>
+              </div>
+              <div style="padding:10px;display:grid;gap:5px">
+                <span style="height:8px;width:70%;border-radius:3px;background:#c9a84c"></span>
+                <span style="height:5px;width:50%;border-radius:3px;background:rgba(201,168,76,0.4)"></span>
+                <div style="margin-top:4px;display:flex;gap:4px">
+                  <span style="width:40px;height:14px;border-radius:3px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4)"></span>
+                </div>
+              </div>
+            </div>
+            <h3>Luxury Design</h3><p>مطاعم راقية وعيادات</p>
+          </article>
+
+          <!-- Dark UI -->
+          <article class="style-card style-card--dark">
+            <div class="style-preview" aria-hidden="true" style="background:#0e0e14;padding:0;overflow:hidden">
+              <div style="background:#1a1a2e;padding:8px 10px;display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,0.06)">
+                <span style="width:22px;height:5px;border-radius:3px;background:#3ff2bd"></span>
+                <span style="flex:1"></span>
+                <span style="width:28px;height:14px;border-radius:3px;background:#1b4aef"></span>
+              </div>
+              <div style="padding:10px;display:grid;gap:5px">
+                <span style="height:8px;width:75%;border-radius:3px;background:rgba(255,255,255,0.85)"></span>
+                <span style="height:5px;width:55%;border-radius:3px;background:rgba(255,255,255,0.3)"></span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
+                  <span style="height:18px;border-radius:4px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1)"></span>
+                  <span style="height:18px;border-radius:4px;background:rgba(63,242,189,0.1);border:1px solid rgba(63,242,189,0.2)"></span>
+                </div>
+              </div>
+            </div>
+            <h3>Dark UI</h3><p>منتجات تقنية ومنصات</p>
+          </article>
+
+          <!-- Glassmorphism -->
+          <article class="style-card style-card--glass">
+            <div class="style-preview" aria-hidden="true" style="background:linear-gradient(135deg,#818cf8,#6366f1,#a78bfa);padding:10px;position:relative">
+              <div style="background:rgba(255,255,255,0.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.35);border-radius:8px;padding:8px">
+                <span style="height:6px;width:70%;border-radius:3px;background:white;display:block;margin-bottom:4px"></span>
+                <span style="height:4px;width:50%;border-radius:2px;background:rgba(255,255,255,0.6);display:block;margin-bottom:6px"></span>
+                <div style="display:flex;gap:4px">
+                  <span style="width:32px;height:12px;border-radius:3px;background:rgba(255,255,255,0.4)"></span>
+                  <span style="width:24px;height:12px;border-radius:3px;background:rgba(255,255,255,0.2)"></span>
+                </div>
+              </div>
+            </div>
+            <h3>Glassmorphism</h3><p>واجهات حديثة بحذر</p>
+          </article>
+
+          <!-- Neumorphism -->
+          <article class="style-card style-card--neumorphism">
+            <div class="style-preview" aria-hidden="true" style="background:#e8ecf0;padding:12px;display:grid;gap:8px;place-items:center">
+              <div style="width:56px;height:56px;border-radius:14px;background:#e8ecf0;box-shadow:6px 6px 12px #c8cdd2,-6px -6px 12px #ffffff;display:grid;place-items:center">
+                <div style="width:24px;height:24px;border-radius:6px;background:#e8ecf0;box-shadow:inset 3px 3px 6px #c8cdd2,inset -3px -3px 6px #ffffff"></div>
+              </div>
+              <span style="height:5px;width:60%;border-radius:3px;background:#d1d5db"></span>
+            </div>
+            <h3>Neumorphism</h3><p>أدوات بسيطة وعناصر UI</p>
+          </article>
+
+          <!-- Brutalism -->
+          <article class="style-card style-card--brutalism">
+            <div class="style-preview" aria-hidden="true" style="background:#ffe900;padding:10px">
+              <div style="background:white;border:2.5px solid #111;border-radius:0;padding:8px;box-shadow:4px 4px 0 #111">
+                <div style="font-size:14px;font-weight:900;color:#111;line-height:1;letter-spacing:-0.5px">WE MAKE<br/>COOL!</div>
+                <div style="margin-top:5px;background:#ff4d00;border:1.5px solid #111;padding:2px 6px;display:inline-block;font-size:8px;font-weight:900">ابدأ الآن ←</div>
+              </div>
+            </div>
+            <h3>Brutalism</h3><p>علامات جريئة ومختلفة</p>
+          </article>
+
+          <!-- Editorial Design -->
+          <article class="style-card style-card--editorial">
+            <div class="style-preview" aria-hidden="true" style="background:#faf7f0;padding:10px">
+              <div style="border-top:3px solid #0e0e14;padding-top:6px">
+                <div style="font-size:9px;font-weight:700;color:#9ca3af;letter-spacing:2px;margin-bottom:4px">MANASAT STUDIO</div>
+                <div style="font-size:18px;font-weight:900;color:#0e0e14;line-height:1;letter-spacing:-0.5px">نحن نصنع<br/>مواقع رائعة</div>
+                <div style="margin-top:5px;display:flex;gap:4px;align-items:center">
+                  <span style="width:20px;height:1.5px;background:#0e0e14"></span>
+                  <span style="font-size:8px;color:#6b7280">٢٠٢٦</span>
+                </div>
+              </div>
+            </div>
+            <h3>Editorial Design</h3><p>مجلات ومحتوى طويل</p>
+          </article>
+
+          <!-- SaaS Style -->
+          <article class="style-card style-card--saas">
+            <div class="style-preview" aria-hidden="true" style="background:#f8fafc;padding:0;overflow:hidden">
+              <div style="background:white;padding:7px 10px;display:flex;align-items:center;gap:4px;border-bottom:1px solid #e2e4ec">
+                <span style="width:7px;height:7px;border-radius:50%;background:#1b4aef"></span>
+                <span style="width:20px;height:5px;border-radius:3px;background:#0e0e14"></span>
+                <span style="flex:1"></span>
+                <span style="width:30px;height:14px;border-radius:4px;background:#1b4aef"></span>
+              </div>
+              <div style="padding:8px 10px;display:grid;gap:5px">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+                  {['#1b4aef','#6366f1','#0891b2'].map(c => (
+                    <div style={`background:white;border:1px solid #e2e4ec;border-radius:5px;padding:5px;border-top:2px solid ${c}`}>
+                      <span style={`height:8px;width:80%;border-radius:2px;background:${c}33;display:block`}></span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <h3>SaaS Style</h3><p>خدمات رقمية ولوحات تحكم</p>
+          </article>
+
+          <!-- 3D Visual Design -->
+          <article class="style-card style-card--three">
+            <div class="style-preview" aria-hidden="true" style="background:radial-gradient(ellipse at 50% 30%,#ddd6fe,#f0fdf4);padding:12px;display:grid;place-items:center">
+              <div style="position:relative;width:60px;height:60px">
+                <div style="position:absolute;bottom:0;width:60px;height:18px;border-radius:50%;background:rgba(0,0,0,0.1)"></div>
+                <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#6366f1);transform:rotate(12deg);box-shadow:6px 6px 0 rgba(99,102,241,0.2),-2px -2px 12px rgba(139,92,246,0.3);margin:0 auto"></div>
+              </div>
+              <span style="height:5px;width:55%;border-radius:3px;background:rgba(99,102,241,0.3);margin-top:6px"></span>
+            </div>
+            <h3>3D Visual Design</h3><p>منتجات تحتاج حضور بصري</p>
+          </article>
+
+          <!-- Abstract Visuals -->
+          <article class="style-card style-card--abstract">
+            <div class="style-preview" aria-hidden="true" style="background:#0e0e14;padding:10px;position:relative;overflow:hidden">
+              <div style="position:absolute;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(63,242,189,0.4),transparent);top:-20px;right:-10px"></div>
+              <div style="position:absolute;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(27,74,239,0.35),transparent);bottom:-10px;left:10px"></div>
+              <div style="position:relative;display:grid;gap:5px;padding-top:10px">
+                <span style="height:7px;width:75%;border-radius:3px;background:white"></span>
+                <span style="height:5px;width:55%;border-radius:3px;background:rgba(255,255,255,0.4)"></span>
+                <span style="width:48px;height:16px;border-radius:4px;background:#3ff2bd;margin-top:4px"></span>
+              </div>
+            </div>
+            <h3>Abstract Visuals</h3><p>هيرو تعريفي وتقني</p>
+          </article>
+
+          <!-- Gradient Mesh -->
+          <article class="style-card style-card--mesh">
+            <div class="style-preview" aria-hidden="true" style="background:radial-gradient(circle at 20% 30%,#fecdd3,transparent 40%),radial-gradient(circle at 80% 20%,#a5f3fc,transparent 40%),radial-gradient(circle at 50% 80%,#d9f99d,transparent 40%),#f9fafb;padding:10px">
+              <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(8px);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.8)">
+                <span style="height:7px;width:70%;border-radius:3px;background:#0e0e14;display:block;margin-bottom:4px"></span>
+                <span style="height:5px;width:50%;border-radius:3px;background:#6b7280;display:block;margin-bottom:6px"></span>
+                <span style="width:40px;height:14px;border-radius:4px;background:#6366f1;display:block"></span>
+              </div>
+            </div>
+            <h3>Gradient Mesh</h3><p>خلفيات ناعمة وملونة</p>
+          </article>
+
+          <!-- Cyber Glow -->
+          <article class="style-card style-card--cyber">
+            <div class="style-preview" aria-hidden="true" style="background:#070b12;padding:10px">
+              <div style="border:1px solid rgba(63,242,189,0.3);border-radius:8px;padding:8px;box-shadow:0 0 16px rgba(63,242,189,0.1),inset 0 0 16px rgba(63,242,189,0.03)">
+                <span style="height:7px;width:70%;border-radius:3px;background:#3ff2bd;display:block;margin-bottom:4px;box-shadow:0 0 8px rgba(63,242,189,0.5)"></span>
+                <span style="height:5px;width:50%;border-radius:3px;background:rgba(63,242,189,0.4);display:block;margin-bottom:6px"></span>
+                <div style="display:flex;gap:4px">
+                  <span style="width:40px;height:14px;border-radius:3px;background:rgba(63,242,189,0.1);border:1px solid rgba(63,242,189,0.4)"></span>
+                </div>
+              </div>
+            </div>
+            <h3>Cyber Glow</h3><p>هوية رقمية تقنية</p>
+          </article>
+
+          <!-- Browser UI Style -->
+          <article class="style-card style-card--browser">
+            <div class="style-preview" aria-hidden="true" style="background:#f7f8fb;padding:8px">
+              <div style="background:white;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.1);border:1px solid #e2e4ec">
+                <div style="background:#f1f3f4;padding:5px 8px;display:flex;align-items:center;gap:3px;border-bottom:1px solid #e2e4ec">
+                  <span style="width:6px;height:6px;border-radius:50%;background:#f87171"></span>
+                  <span style="width:6px;height:6px;border-radius:50%;background:#fbbf24"></span>
+                  <span style="width:6px;height:6px;border-radius:50%;background:#34d399"></span>
+                  <span style="flex:1;margin-inline-start:4px;height:12px;border-radius:3px;background:#e5e7eb"></span>
+                </div>
+                <div style="padding:7px;display:grid;gap:4px">
+                  <span style="height:6px;width:75%;border-radius:3px;background:#d1d5db"></span>
+                  <span style="height:5px;width:55%;border-radius:3px;background:#e5e7eb"></span>
+                  <span style="height:14px;width:50px;border-radius:4px;background:#1b4aef;margin-top:2px"></span>
+                </div>
+              </div>
+            </div>
+            <h3>Browser UI Style</h3><p>مواقع وخدمات برمجية</p>
+          </article>
+
+          <!-- Dark Digital Browser Lab (Manasat) -->
+          <article class="style-card style-card--manasat">
+            <div class="style-preview" aria-hidden="true" style="background:#0a0e17;padding:8px;position:relative">
+              <div style="border:1px solid rgba(63,242,189,0.25);border-radius:8px;overflow:hidden;box-shadow:0 0 20px rgba(63,242,189,0.08)">
+                <div style="background:rgba(255,255,255,0.04);padding:5px 8px;display:flex;align-items:center;gap:3px;border-bottom:1px solid rgba(255,255,255,0.06)">
+                  <span style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.2)"></span>
+                  <span style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.2)"></span>
+                  <span style="width:5px;height:5px;border-radius:50%;background:rgba(63,242,189,0.6)"></span>
+                  <span style="flex:1;margin-inline-start:4px;height:11px;border-radius:3px;background:rgba(255,255,255,0.06);display:grid;place-items:center;font-size:7px;color:rgba(255,255,255,0.3)">manasat.sa</span>
+                </div>
+                <div style="padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px">
+                  <div style="padding:5px;border-radius:4px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07)">
+                    <span style="height:4px;width:70%;border-radius:2px;background:#3ff2bd;display:block;margin-bottom:3px;box-shadow:0 0 5px rgba(63,242,189,0.4)"></span>
+                    <span style="height:3px;width:55%;border-radius:2px;background:rgba(255,255,255,0.2);display:block"></span>
+                  </div>
+                  <div style="padding:5px;border-radius:4px;background:rgba(63,242,189,0.06);border:1px solid rgba(63,242,189,0.2)">
+                    <span style="height:4px;width:70%;border-radius:2px;background:#3ff2bd;display:block;margin-bottom:3px"></span>
+                    <span style="height:3px;width:55%;border-radius:2px;background:rgba(63,242,189,0.4);display:block"></span>
+                  </div>
+                </div>
+              </div>
+              <div style="position:absolute;top:4px;left:4px;font-size:8px;color:#3ff2bd;font-weight:700;background:rgba(63,242,189,0.1);padding:1px 5px;border-radius:3px">★ مقترح</div>
+            </div>
+            <h3>Dark Digital Browser Lab</h3><p>الاتجاه المقترح لمنصات</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="motion" class="pattern-band pattern-band--dark">
+      <div class="container-main">
+        <PatternSectionIntro kicker="06" title="Motion & Interaction" text="التفاعل الجيد يوضح المعنى ولا يزاحم المحتوى. هذه نماذج صغيرة لكل نوع حركة." light />
+        <div class="pattern-grid">
+          {motionPatterns.map((item) => (
+            <PatternCard item={item} category="motion" dark />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="footers" class="pattern-band">
+      <div class="container-main">
+        <PatternSectionIntro kicker="07" title="Footer Patterns" text="الفوتر ليس نهاية شكلية فقط؛ هو مكان الثقة، الروابط، واتساب، البريد، واللغة." />
+        <div class="pattern-grid">
+          {footerPatterns.map((item) => (
+            <PatternCard item={item} category="footer" />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer t={t.footer} nav={pageHeader.nav} lang="ar" />
+</BaseLayout>
+
+<style is:global>
+  .patterns-page {
+    background: #fff;
+  }
+
+  .patterns-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: 5.5rem;
+    color: white;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(37, 211, 166, 0.16), transparent 30rem),
+      radial-gradient(circle at 80% 10%, rgba(27, 74, 239, 0.2), transparent 28rem),
+      #0e0e14;
+  }
+
+  .patterns-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.3;
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .patterns-hero__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .patterns-hero__copy {
+    max-width: 620px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    color: rgba(255,255,255,0.58);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .patterns-hero h1 {
+    margin: 1.25rem 0 1rem;
+    font-size: clamp(2.2rem, 5vw, 4.6rem);
+    line-height: 1.13;
+    letter-spacing: 0;
+  }
+
+  .patterns-hero p {
+    margin: 0;
+    color: rgba(255,255,255,0.64);
+    font-size: 1.05rem;
+    line-height: 2;
+  }
+
+  .patterns-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .primary-action,
+  .secondary-action {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 1.35rem;
+    border-radius: 0.6rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .primary-action {
+    color: #07120f;
+    background: #3ff2bd;
+  }
+
+  .secondary-action {
+    color: rgba(255,255,255,0.76);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+
+  .lab-browser {
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    background: rgba(18, 18, 28, 0.86);
+    box-shadow: 0 34px 100px rgba(0,0,0,0.45);
+    backdrop-filter: blur(18px);
+  }
+
+  .browser-top {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .browser-top span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .browser-top div {
+    flex: 1;
+    margin-inline-start: 0.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    color: rgba(255,255,255,0.35);
+    font: 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-align: center;
+    background: rgba(0,0,0,0.24);
+  }
+
+  .browser-body {
+    padding: 1rem;
+    background: #f8fafc;
+  }
+
+  .mini-nav,
+  .mini-grid span {
+    border-radius: 0.55rem;
+    background: #e5e7eb;
+  }
+
+  .mini-nav {
+    height: 2.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .mini-hero {
+    display: grid;
+    grid-template-columns: 1fr 11rem;
+    gap: 1rem;
+    align-items: center;
+    min-height: 14rem;
+    padding: 1.3rem;
+    border-radius: 0.8rem;
+    color: white;
+    background:
+      radial-gradient(circle at 85% 30%, rgba(63, 242, 189, 0.22), transparent 9rem),
+      #111827;
+  }
+
+  .mini-hero b {
+    display: block;
+    max-width: 19rem;
+    font-size: 1.7rem;
+    line-height: 1.25;
+  }
+
+  .mini-hero p {
+    max-width: 22rem;
+    margin-top: 0.75rem;
+    color: rgba(255,255,255,0.62);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .mini-device {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 0.9rem;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .mini-device span {
+    height: 2.1rem;
+    border-radius: 0.5rem;
+    background: rgba(255,255,255,0.14);
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .mini-grid span {
+    height: 5.5rem;
+  }
+
+  .pattern-band {
+    padding-block: 4.5rem;
+  }
+
+  .pattern-band--soft {
+    background: #f7f8fb;
+  }
+
+  .pattern-band--dark {
+    color: white;
+    background: #0e0e14;
+  }
+
+  .section-intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    align-items: start;
+    max-width: 840px;
+    margin-bottom: 2rem;
+  }
+
+  .section-intro__kicker {
+    display: inline-grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    place-items: center;
+    border-radius: 0.6rem;
+    color: var(--color-accent);
+    font-weight: 800;
+    background: var(--color-accent-light);
+  }
+
+  .section-intro h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.7rem);
+    line-height: 1.25;
+  }
+
+  .section-intro p {
+    grid-column: 2;
+    margin: -0.35rem 0 0;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .section-intro--light .section-intro__kicker {
+    color: #3ff2bd;
+    background: rgba(63, 242, 189, 0.12);
+  }
+
+  .section-intro--light p {
+    color: rgba(255,255,255,0.55);
+  }
+
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pattern-grid--wide {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .pattern-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 17rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: white;
+  }
+
+  .pattern-card--dark {
+    border-color: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.045);
+  }
+
+  .pattern-card__demo {
+    min-height: 9.3rem;
+    padding: 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .pattern-card--dark .pattern-card__demo {
+    border-color: rgba(255,255,255,0.08);
+  }
+
+  .pattern-card h3 {
+    margin: 0;
+    padding: 1rem 1rem 0.2rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .pattern-card p {
+    margin: 0;
+    padding: 0 1rem 1rem;
+    color: var(--color-muted);
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+
+  .pattern-card--dark p {
+    color: rgba(255,255,255,0.54);
+  }
+
+  .demo-shell {
+    position: relative;
+    height: 100%;
+    min-height: 7.6rem;
+    overflow: hidden;
+    border-radius: 0.55rem;
+    background: #f4f6fb;
+  }
+
+  .pattern-card--dark .demo-shell {
+    background: rgba(255,255,255,0.07);
+  }
+
+  .demo-bar,
+  .demo-line,
+  .demo-button,
+  .demo-card {
+    border-radius: 999px;
+    background: #d7dce8;
+  }
+
+  .demo-button {
+    background: var(--color-accent);
+  }
+
+  .demo-line {
+    height: 0.45rem;
+  }
+
+  .demo-card {
+    border-radius: 0.5rem;
+  }
+
+  .demo-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.4rem;
+    padding: 0 0.7rem;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .demo-header .logo {
+    width: 2.2rem;
+    height: 0.65rem;
+    background: #111827;
+  }
+
+  .demo-header .nav {
+    width: 1.7rem;
+    height: 0.35rem;
+  }
+
+  .demo-header .push {
+    margin-inline-start: auto;
+  }
+
+  .demo-header .cta {
+    width: 2.6rem;
+    height: 1rem;
+  }
+
+  .header-transparent .demo-header,
+  .header-glass .demo-header {
+    position: absolute;
+    inset-inline: 0.55rem;
+    top: 0.55rem;
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 0.55rem;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .header-glass .demo-header {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.46);
+  }
+
+  .header-sticky .demo-header {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.1);
+  }
+
+  .header-mega .mega-panel {
+    margin: 0.65rem;
+    padding: 0.55rem;
+    border-radius: 0.55rem;
+    background: white;
+    box-shadow: 0 14px 30px rgba(15,23,42,0.12);
+  }
+
+  .header-mega .mega-panel span,
+  .header-drawer .drawer span {
+    display: block;
+    height: 0.45rem;
+    margin-bottom: 0.45rem;
+    border-radius: 999px;
+    background: #d7dce8;
+  }
+
+  .header-drawer .drawer {
+    width: 58%;
+    min-height: 100%;
+    padding: 0.75rem;
+    background: white;
+    box-shadow: -10px 0 25px rgba(15,23,42,0.12);
+  }
+
+  .header-language .lang-pill,
+  .header-cta .big-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 3.1rem 1rem 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: #111827;
+  }
+
+  .header-cta .big-cta {
+    border-radius: 0.55rem;
+    background: var(--color-accent);
+  }
+
+  .hero-split .demo-shell,
+  .hero-browser .demo-shell,
+  .hero-product .demo-shell,
+  .hero-interactive .demo-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    padding: 0.8rem;
+  }
+
+  .hero-split .visual,
+  .hero-product .visual,
+  .hero-interactive .visual {
+    border-radius: 0.55rem;
+    background: linear-gradient(135deg, #1b4aef, #3ff2bd);
+  }
+
+  .hero-fullscreen .demo-shell,
+  .hero-cinematic .demo-shell {
+    display: grid;
+    place-items: center;
+    color: white;
+    background: radial-gradient(circle at 50% 20%, rgba(63,242,189,0.28), transparent 4.5rem), #111827;
+  }
+
+  .hero-video .demo-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, #0f172a, #1b4aef, #0f172a);
+    animation: pattern-pan 4s linear infinite;
+  }
+
+  .hero-three .cube {
+    width: 4.2rem;
+    height: 4.2rem;
+    margin: 1.7rem auto;
+    border-radius: 0.8rem;
+    transform: rotate(18deg);
+    background: linear-gradient(135deg, #3ff2bd, #1b4aef);
+    box-shadow: 1rem 1rem 0 rgba(27,74,239,0.15);
+  }
+
+  .hero-browser .browser-mini {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    border-radius: 0.55rem;
+    background: white;
+    box-shadow: 0 14px 30px rgba(15,23,42,0.12);
+  }
+
+  .hero-editorial .demo-shell {
+    padding: 0.85rem;
+    background: white;
+  }
+
+  .hero-editorial strong {
+    display: block;
+    color: #111827;
+    font-size: 2.4rem;
+    line-height: 0.95;
+  }
+
+  .hero-minimal .demo-shell {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    background: white;
+  }
+
+  .cta-shelf {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .cta-sample {
+    min-height: 3.4rem;
+    border: 0;
+    border-radius: 0.65rem;
+    padding: 0.6rem 0.8rem;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .cta-sample--1 { color: white; background: var(--color-accent); }
+  .cta-sample--2 { color: #07120f; background: #3ff2bd; }
+  .cta-sample--3 { color: white; background: #16a34a; }
+  .cta-sample--4 { color: var(--color-text); border: 1px solid var(--color-border); background: white; }
+  .cta-sample--5 { color: white; background: #111827; }
+  .cta-sample--6 { color: var(--color-accent); background: var(--color-accent-light); }
+
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .style-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: white;
+  }
+
+  .style-preview {
+    min-height: 9rem;
+    overflow: hidden;
+  }
+
+  .style-card h3,
+  .style-card p {
+    margin: 0;
+    padding-inline: 0.9rem;
+  }
+
+  .style-card h3 {
+    padding-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .style-card p {
+    padding-top: 0.2rem;
+    padding-bottom: 0.9rem;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .style-card--manasat {
+    border-color: rgba(63,242,189,0.55);
+    box-shadow: 0 0 0 1px rgba(63,242,189,0.2);
+  }
+
+  .section-problem .demo-shell,
+  .section-solution .demo-shell,
+  .section-services .demo-shell,
+  .section-usecases .demo-shell,
+  .section-process .demo-shell,
+  .section-portfolio .demo-shell,
+  .section-capabilities .demo-shell,
+  .section-comparison .demo-shell,
+  .section-faq .demo-shell,
+  .section-final .demo-shell,
+  .section-footer .demo-shell {
+    padding: 0.85rem;
+  }
+
+  .section-services .cards,
+  .section-usecases .cards,
+  .section-capabilities .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  .motion-hover .demo-card {
+    height: 4.6rem;
+    margin: 1.4rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .motion-hover:hover .demo-card {
+    transform: translateY(-0.35rem);
+    background: var(--color-accent);
+  }
+
+  .motion-micro .dot,
+  .motion-reveal .dot,
+  .motion-lottie .dot,
+  .motion-rive .dot {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: 2.5rem auto;
+    border-radius: 999px;
+    background: #3ff2bd;
+    animation: pattern-pulse 1.8s ease-in-out infinite;
+  }
+
+  .motion-parallax .back {
+    position: absolute;
+    inset: 0.8rem;
+    border-radius: 0.55rem;
+    background: rgba(63,242,189,0.18);
+    animation: pattern-float 4s ease-in-out infinite;
+  }
+
+  .motion-parallax .front {
+    position: absolute;
+    inset: 2rem 1.4rem;
+    border-radius: 0.55rem;
+    background: rgba(255,255,255,0.18);
+    animation: pattern-float 2.7s ease-in-out infinite reverse;
+  }
+
+  .motion-sticky .sticky-box {
+    width: 72%;
+    height: 4rem;
+    margin: 1.8rem auto;
+    border-radius: 0.55rem;
+    background: rgba(255,255,255,0.16);
+    box-shadow: 0 -1.3rem 0 rgba(255,255,255,0.08), 0 1.3rem 0 rgba(255,255,255,0.08);
+  }
+
+  .motion-horizontal .rail {
+    display: flex;
+    gap: 0.55rem;
+    width: max-content;
+    padding: 1.7rem 0.8rem;
+    animation: pattern-slide 5s ease-in-out infinite;
+  }
+
+  .motion-horizontal .rail span,
+  .motion-carousel .slide {
+    width: 4.2rem;
+    height: 4.2rem;
+    border-radius: 0.55rem;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .motion-accordion details {
+    margin: 0.85rem;
+    padding: 0.65rem;
+    border-radius: 0.55rem;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .motion-tabs .tabs {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.85rem;
+  }
+
+  .motion-tabs .tabs span {
+    flex: 1;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.13);
+  }
+
+  .motion-tabs .tabs span:first-child {
+    background: #3ff2bd;
+  }
+
+  .motion-page .demo-shell,
+  .motion-view .demo-shell,
+  .motion-spline .demo-shell,
+  .motion-webgl .demo-shell,
+  .motion-video .demo-shell {
+    display: grid;
+    place-items: center;
+  }
+
+  .motion-page .panel,
+  .motion-view .panel {
+    width: 64%;
+    height: 4.8rem;
+    border-radius: 0.55rem;
+    background: rgba(255,255,255,0.16);
+    animation: pattern-in 2.4s ease-in-out infinite;
+  }
+
+  .motion-spline .orb,
+  .motion-webgl .orb {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #3ff2bd, #1b4aef);
+    animation: pattern-rotate 4s linear infinite;
+  }
+
+  .footer-simple .demo-shell,
+  .footer-multi .demo-shell,
+  .footer-cta .demo-shell,
+  .footer-newsletter .demo-shell,
+  .footer-contact .demo-shell {
+    display: grid;
+    align-items: end;
+    padding: 0.85rem;
+  }
+
+  .footer-block {
+    min-height: 4.5rem;
+    border-radius: 0.55rem;
+    background: #111827;
+  }
+
+  @keyframes pattern-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.16); opacity: 1; }
+  }
+
+  @keyframes pattern-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.7rem); }
+  }
+
+  @keyframes pattern-slide {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(2rem); }
+  }
+
+  @keyframes pattern-in {
+    0%, 100% { opacity: 0.35; transform: translateY(0.8rem); }
+    50% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pattern-rotate {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes pattern-pan {
+    to { filter: hue-rotate(360deg); }
+  }
+
+  @media (max-width: 1100px) {
+    .patterns-hero__grid,
+    .pattern-grid,
+    .pattern-grid--wide,
+    .style-grid,
+    .cta-shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .patterns-hero {
+      padding-block: 4rem;
+    }
+
+    .patterns-hero__grid,
+    .pattern-grid,
+    .pattern-grid--wide,
+    .style-grid,
+    .cta-shelf {
+      grid-template-columns: 1fr;
+    }
+
+    .patterns-hero__copy {
+      max-width: none;
+    }
+
+    .mini-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .section-intro {
+      grid-template-columns: 1fr;
+    }
+
+    .section-intro p {
+      grid-column: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .patterns-page *,
+    .patterns-page *::before,
+    .patterns-page *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

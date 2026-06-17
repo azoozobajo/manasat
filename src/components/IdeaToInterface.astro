@@ -1,0 +1,131 @@
+---
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['ideaToInterface'];
+  lang: 'ar' | 'en';
+}
+const { t, lang } = Astro.props;
+const isAr = lang === 'ar';
+---
+
+<section id="idea-to-interface" class="section-pad bg-white overflow-hidden">
+  <div class="container-main">
+
+    <!-- Section label -->
+    <div class="flex items-center gap-2 mb-6">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
+      <span class="text-xs font-semibold text-[var(--color-muted)] uppercase tracking-widest">
+        {t.label}
+      </span>
+    </div>
+
+    <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-text)] mb-12 max-w-lg">
+      {t.title}
+    </h2>
+
+    <!-- Flow layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_80px_1fr] gap-6 lg:gap-0 items-start">
+
+      <!-- Inputs column -->
+      <div>
+        <p class="text-[11px] font-semibold text-[var(--color-muted)] uppercase tracking-widest mb-4">
+          {t.inputsLabel}
+        </p>
+        <div class="space-y-3">
+          {t.inputs.map((item) => (
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)]">
+              <span
+                class="shrink-0 w-8 h-8 rounded-lg bg-[var(--color-brand)] flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <span class="text-[10px] font-bold text-white/50 font-mono">{item.num}</span>
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-[var(--color-text)] leading-none mb-1">{item.label}</p>
+                <p class="text-xs text-[var(--color-muted)] leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Process center -->
+      <div class="flex lg:flex-col items-center justify-center gap-3 py-2 lg:py-8 lg:h-full">
+        <!-- Arrow in: inputs → process -->
+        <svg
+          class="hidden lg:block rtl:scale-x-[-1] text-[var(--color-border)]"
+          width="24" height="40"
+          viewBox="0 0 24 40"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M12 0v32M6 26l6 10 6-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Mobile horizontal arrows -->
+        <svg
+          class="lg:hidden text-[var(--color-border)]"
+          width="40" height="24"
+          viewBox="0 0 40 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 12h32M26 6l10 6-10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Process badge -->
+        <div class="shrink-0 flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-[var(--color-brand)] border-2 border-[var(--color-accent)]/20 shadow-[0_0_30px_rgba(27,74,239,0.12)]">
+          <span class="text-[9px] font-bold text-white/70 text-center leading-tight px-1">
+            {t.processLabel}
+          </span>
+        </div>
+
+        <!-- Arrow out: process → outputs -->
+        <svg
+          class="hidden lg:block rtl:scale-x-[-1] text-[var(--color-border)]"
+          width="24" height="40"
+          viewBox="0 0 24 40"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M12 0v32M6 26l6 10 6-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <svg
+          class="lg:hidden text-[var(--color-border)]"
+          width="40" height="24"
+          viewBox="0 0 40 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 12h32M26 6l10 6-10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Outputs column -->
+      <div>
+        <p class="text-[11px] font-semibold text-[var(--color-muted)] uppercase tracking-widest mb-4">
+          {t.outputsLabel}
+        </p>
+        <div class="space-y-3">
+          {t.outputs.map((output) => (
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 hover:bg-[var(--color-accent-light)] transition-colors duration-200 group">
+              <span
+                class="shrink-0 w-5 h-5 rounded-full bg-[var(--color-accent-light)] group-hover:bg-[var(--color-accent)] flex items-center justify-center transition-colors duration-200"
+                aria-hidden="true"
+              >
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M2 5.5l2.5 2.5L8 3" stroke="var(--color-accent)" class="group-hover:stroke-white transition-colors duration-200" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="text-sm font-medium text-[var(--color-text)]">{output}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

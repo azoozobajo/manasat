@@ -1,0 +1,80 @@
+---
+import type { LangContent } from '../data/content';
+
+interface Props {
+  t: LangContent['footer'];
+  nav: LangContent['header']['nav'];
+  lang: 'ar' | 'en';
+}
+const { t, nav, lang } = Astro.props;
+---
+
+<footer class="bg-[var(--color-brand)] text-white/80 mt-0">
+  <div class="container-main py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Brand -->
+      <div class="space-y-4">
+        <a href={lang === 'ar' ? '/ar/' : '/en/'} class="inline-block">
+          <img
+            src="/assets/logo/manasat-logo.png"
+            alt={lang === 'ar' ? 'منصات' : 'Manasat'}
+            width="110"
+            height="36"
+            class="h-8 w-auto object-contain brightness-0 invert"
+            loading="lazy"
+          />
+        </a>
+        <p class="text-sm leading-relaxed text-white/60 max-w-xs">
+          {t.description}
+        </p>
+      </div>
+
+      <!-- Nav links -->
+      <div>
+        <h3 class="text-white font-semibold text-sm mb-4">
+          {lang === 'ar' ? 'الأقسام' : 'Sections'}
+        </h3>
+        <ul class="space-y-2">
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm text-white/60 hover:text-white transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact & lang switch -->
+      <div class="space-y-4">
+        <h3 class="text-white font-semibold text-sm">
+          {lang === 'ar' ? 'تواصل معنا' : 'Get in touch'}
+        </h3>
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-[var(--color-brand)] bg-white hover:bg-white/90 rounded-lg transition-colors"
+        >
+          {lang === 'ar' ? 'ابدأ مشروعك' : 'Start Your Website'}
+        </a>
+        <div class="pt-2">
+          <a
+            href={t.langSwitchHref}
+            class="text-sm text-white/50 hover:text-white transition-colors"
+          >
+            {t.langSwitch}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
+      <span>{t.copyright}</span>
+      <span>{lang === 'ar' ? 'مصنوع بعناية' : 'Built with care'}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  centered?: boolean;
+  light?: boolean;
+}
+const { title, subtitle, centered = false, light = false } = Astro.props;
+---
+
+<div class:list={['space-y-3', centered && 'text-center']}>
+  <h2 class:list={[
+    'text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug tracking-tight',
+    light ? 'text-white' : 'text-[var(--color-text)]'
+  ]}>
+    {title}
+  </h2>
+  {subtitle && (
+    <p class:list={[
+      'text-base sm:text-lg leading-relaxed max-w-2xl',
+      centered && 'mx-auto',
+      light ? 'text-white/70' : 'text-[var(--color-muted)]'
+    ]}>
+      {subtitle}
+    </p>
+  )}
+</div>
